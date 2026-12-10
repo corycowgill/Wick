@@ -40,7 +40,7 @@ Input switches automatically to the last device you used.
 - Wax blobs stay solid for 14s. A glowing outline shows where the next one will land. Drip at a ledge to bridge a gap, in front of you to make a step, against a wall to rise, or mid-jump to stack a pillar.
 - Hazards: wind gusts (leaves and streaks warn you; golden gusts are tailwinds that carry your jumps further, and any gust fans your flame so wax burns faster), water drips (shelter under anything solid), dark zones, cobwebs, and fuse ropes that burn gates open.
 - Pressure plates hold their door open only while something sits on them: Wick, or a wax blob (until it melts). The plate and its door share a gem colour.
-- Moving parts: carts, lifts and ferries run on their own clock (stand on one to ride). Moths fly fixed loops; a brush steals 12 wax and knocks you back.
+- Moving parts: carts, lifts and ferries run on their own clock (stand on one to ride). Moths fly fixed loops; a brush steals 9 wax and knocks you back.
 
 ## Levels
 
