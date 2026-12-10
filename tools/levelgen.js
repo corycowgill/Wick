@@ -103,6 +103,9 @@ function write(n, meta, g) {
 
 // ---------------------------------------------------------------- lifts
 // New idea: moving platforms. Hay lifts and carts run on their own clock.
+// Intro: a cart over a sunken lane with steps out. Develop: a lift, then two carts that meet at a
+// torch post over the dark. A fall there is not the run: plank rungs under the post climb back to
+// the torch. Conclude: a lift that stops short, a wall and a chute to build over.
 {
   const g = new Grid(140, 22);
   g.ground(0, 12, 18).put(8, 17, 'S');   // spawn clear of the phone thumb pad
@@ -118,6 +121,10 @@ function write(n, meta, g) {
   g.rect(34, 8, 36, 8).put(35, 7, 'K');                  // keepsake: a hayloft ledge beside the lift's top. Leap from it as it stops
   // 3. two carts over the lane, meeting at a hanging post
   g.rect(74, 10, 75, 11).put(74, 9, 'T');                // the torch waits on the post, halfway over the dark
+  // the safety net: a fall into the lane used to mean the long walk back to the first lift.
+  // Now a lamp marks plank rungs under the post, so a cat who fell climbs back to the torch.
+  g.plat(72, 73, 16).plat(72, 73, 14).plat(72, 73, 12).put(70, 17, 'l');
+  g.sign(67, 17, 'Fell? The planks under the post lead back up.');   // down in the lane: only a cat who fell reads it
   g.entities.push({ type: 'mover', x: 61, y: 10, w: 3, to: [71, 10], period: 5, phase: 0 });
   g.entities.push({ type: 'mover', x: 76, y: 10, w: 3, to: [87, 10], period: 5, phase: 2.5 });
   g.sign(58, 9, 'Two carts meet at the post. Change over there.');
@@ -137,6 +144,10 @@ function write(n, meta, g) {
 
 // ---------------------------------------------------------------- moths
 // New idea: moths. They fly fixed loops, drawn to flame; a brush steals wax.
+// Intro: one moth over flat ground, one over a gap, one guarding a pumpkin. Then a torch, so the
+// dark shelf starts from a full flame and a saved place. Develop: the shelf moth at head height
+// (watch it from the safe edge, follow it, step up the root and let it pass under you), the
+// keepsake inside a loop, a bridge under a diving moth. Twist: the low gallery, where you cannot jump.
 {
   const g = new Grid(140, 20);
   g.ground(0, 11, 16).put(8, 15, 'S');                  // spawn clear of the phone thumb pad
@@ -146,12 +157,12 @@ function write(n, meta, g) {
   // a 4-wide gap with a moth circling over it
   g.ground(31, 34, 19).put(31, 18, '#');
   g.entities.push({ type: 'moth', x: 33, y: 11, r: 2, period: 4, phase: 0 });
-  g.ground(35, 50, 16).put(42, 15, 'P');                 // only a pumpkin here: the first torch is deep in the hollow
+  g.ground(35, 50, 16).put(42, 15, 'P').put(47, 15, 'T');   // a pumpkin inside a moth's loop, then a torch: a rest and a full flame before the dark shelf
   g.entities.push({ type: 'moth', x: 42, y: 12, r: 2.5, period: 5, phase: 1 });
   // a shelf patrolled at head height: follow it, never meet it
-  g.ground(51, 62, 13).rect(59, 10, 59, 12);           // a root across the shelf: build a step, between the moth's passes
-  g.entities.push({ type: 'moth', x: 51, y: 11, to: [62, 11], period: 4, phase: 0 });
-  g.sign(48, 15, 'Follow behind it.');
+  g.ground(51, 62, 13).rect(59, 10, 59, 12).put(58, 12, '#');   // a root across the shelf, with a knuckle to step up on: hop, jump, and the moth passes under you
+  g.entities.push({ type: 'moth', x: 53, y: 11, to: [62, 11], period: 4, phase: 0 });   // it turns two tiles in from the edge: climb up and watch it from a safe ledge first
+  g.sign(49, 15, 'Follow behind it.');
   g.ground(63, 74, 13).plat(68, 72, 10);
   g.rect(69, 6, 71, 6).put(70, 5, 'K');                    // keepsake: above the perch, inside the moth's loop
   g.entities.push({ type: 'moth', x: 70, y: 8, r: 1.6, period: 3.5, phase: 0 });
@@ -308,6 +319,10 @@ function write(n, meta, g) {
 }
 
 // ---------------------------------------------------------------- hay
+// One idea: fire opens the way. Webs burn at a touch, fuses carry the flame to gates.
+// Intro: a web to walk through. Develop: the trapdoor fuse, and the first torch right where you land.
+// Twist: the keepsake vault, lit from a web up on a beam. Conclude: leap to the hanging fuse at the door.
+// It is a long barn, so the bales are low hops and the wax goes on the holes, the climbs and the vault.
 {
   const g = new Grid(120, 26);
   g.rect(0, 0, 119, 5);                                 // roof
@@ -327,15 +342,15 @@ function write(n, meta, g) {
   g.rect(58, 18, 59, 22, 'g');
   g.sign(47, 16, 'Fuse ropes carry fire. Gates only burn from a fuse.');
   // floor A, east of the trapdoor
-  g.rect(72, 20, 73, 22);                               // another bale stack before the torch
-  g.put(78, 22, 'T');                                   // the first torch waits past the pit
+  g.put(66, 22, 'T');                                   // the first torch is the trapdoor's reward: you land beside it
+  g.rect(72, 21, 73, 22);                               // a low bale after it: a hop (the torch-to-torch walk is long; the bales no longer tax it)
   g.rect(80, 18, 81, 22, 'w');
   g.put(90, 22, 'b').put(96, 22, 'h').put(97, 21, 'h').put(98, 22, 'h');
   g.rect(104, 20, 104, 22, 'w');
   // shaft up to floor B at the east wall
   g.plat(113, 118, 21).plat(113, 118, 19).plat(112, 118, 17);
   // floor B east section, walked westward
-  g.rect(94, 14, 95, 16);                               // no torch up here, and bales in the way
+  g.rect(94, 15, 95, 16);                               // no torch up here; a low bale to hop before the hole
   g.clear(88, 17, 91, 17);                              // rotten boards: bridge the hole, or drop back down to the barn floor
   g.rect(85, 12, 86, 16, 'w');
   g.put(92, 16, 'h');
@@ -343,8 +358,8 @@ function write(n, meta, g) {
   g.rect(1, 11, 63, 11).rect(71, 11, 118, 11);          // slab C
   g.plat(66, 68, 15).plat(64, 66, 13).put(71, 16, 'T');   // the last torch: light it before the climb
   // floor C: hanging fuse burns gate C, goal behind it
-  g.rect(50, 6, 51, 10, 'w').put(58, 10, 'P');          // a pumpkin at the top of the climb
-  g.rect(44, 8, 45, 10);                                // a packed bale wall: build over it
+  g.rect(50, 6, 51, 10, 'w');
+                                                        // (a bale wall stood here; it taxed wax and said nothing about fire, so the loft now runs clear to the fuse)
   g.put(40, 10, 'k');
   g.rect(24, 6, 25, 10, 'g');
   g.rect(26, 8, 40, 8, 'f');
@@ -354,7 +369,7 @@ function write(n, meta, g) {
   // keepsake vault at the loft's far end: a web up on the beam feeds a fuse to its gate
   g.rect(84, 6, 85, 10, 'g');
   g.rect(76, 6, 76, 7, 'w').rect(77, 6, 83, 6, 'f');
-  g.put(90, 10, 'K').put(80, 10, 'h');
+  g.put(90, 10, 'K').put(88, 10, 'P').put(80, 10, 'h');   // the pumpkin moved in here: it pays back part of the detour for the keepsake
   define('hay', { name: 'Hay Maze', hint: 'Burn a path open.', extra: { theme: 'barn', ambient: 0.88 } }, g);
 }
 
@@ -682,7 +697,7 @@ function write(n, meta, g) {
 }
 
 // ---------------------------------------------------------------- clockwork
-// Plates meet moving parts: a door at the top of a lift, a plate under a cart (and a
+// Plates meet moving parts: a door at the top of a lift (the lift is down as you leave the plate), a plate under a cart (and a
 // second plate for the keepsake vault), then the twist: a door in the cart's own path,
 // opened by dripping on the plates below as you ride over them.
 {
@@ -694,7 +709,7 @@ function write(n, meta, g) {
   g.put(9, 18, 'o');
   g.sign(7, 18, 'The door up top opens from down here.');
   g.ground(14, 16, 19);
-  g.entities.push({ type: 'mover', x: 14, y: 19, w: 3, to: [14, 11], period: 5, phase: 0 });
+  g.entities.push({ type: 'mover', x: 14, y: 19, w: 3, to: [14, 11], period: 5, phase: 2 });   // down as you come off the plate: no dead wait before the first idea
   g.ground(17, W - 1, 11);
   g.put(20, 10, 'l').put(30, 10, 'T');                    // the torch is past the door, so a respawn never redoes it
   g.rect(26, 0, 26, 7).rect(26, 8, 26, 10, 'd');
@@ -866,17 +881,19 @@ function write(n, meta, g) {
 // Torches not listed use CFG.RESPAWN_MIN (45). Recompute after changing a level.
 const TORCH_FLOORS = {
   market: [55, 65, 55], canal: [70, 70], windy: [60, 70], lifts: [45, 70], rain: [55, 75],
-  works: [60, 70], tower: [70, 55, 70], moths: [65], hay: [65, 75], firebreak: [55],
+  works: [60, 70], tower: [70, 55, 70], moths: [65, 60], hay: [60, 75], firebreak: [55],
   fair: [55], ferries: [45, 70], clockwork: [65], stormmill: [70], galelocks: [45],
   mothmill: [70], cold: [55, 50], castle: [70, 50, 60],
 };
 // Medal targets from the recorded hazard routes (tools/_routes): time ~1.5x the bot's,
 // rounded up to 5s; wax = the bot's finish minus 15 (at least 5), and never stricter than before the build-32 easing. The finish is the route's
 // polished one (the bot tidies its final approach, see tests/bot.js), so it is what the level asks.
+// Build 33 (Harvest Lifts, Moth Hollow, Hay Maze, Clockwork Yard revised): same rule, and again no target got
+// stricter: where the new route would ask for more (a faster time or more wax left), the older target stays.
 const PAR = {
   market: { time: 45, wax: 50 }, canal: { time: 55, wax: 48 }, windy: { time: 70, wax: 47 },
   lifts: { time: 70, wax: 44 }, rain: { time: 55, wax: 45 }, works: { time: 50, wax: 48 },
-  tower: { time: 55, wax: 43 }, moths: { time: 60, wax: 43 }, hay: { time: 85, wax: 36 },
+  tower: { time: 55, wax: 43 }, moths: { time: 60, wax: 43 }, hay: { time: 100, wax: 36 },
   firebreak: { time: 50, wax: 43 }, fair: { time: 45, wax: 38 }, ferries: { time: 60, wax: 39 },
   clockwork: { time: 55, wax: 43 }, stormmill: { time: 50, wax: 40 }, galelocks: { time: 45, wax: 42 },
   mothmill: { time: 60, wax: 39 }, cold: { time: 90, wax: 33 }, castle: { time: 110, wax: 36 },

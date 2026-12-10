@@ -37,7 +37,7 @@ export default {
   ],
   entities: [
     {"type":"sign","x":7,"y":18,"text":"The door up top opens from down here."},
-    {"type":"mover","x":14,"y":19,"w":3,"to":[14,11],"period":5,"phase":0},
+    {"type":"mover","x":14,"y":19,"w":3,"to":[14,11],"period":5,"phase":2},
     {"type":"mover","x":45,"y":11,"w":3,"to":[54,11],"period":6,"phase":0},
     {"type":"sign","x":37,"y":10,"text":"Drip from a moving cart and the wax drops straight down."},
     {"type":"mover","x":70,"y":11,"w":3,"to":[87,11],"period":7,"phase":0},
