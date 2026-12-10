@@ -32,7 +32,7 @@ const PIECES = {
   'Bell Tower': [['crate', 13, 27, 14, 28], ['bell', 9, 9, 10, 10]],
   'Moth Hollow': [['root', 59, 10, 59, 12], ['pipes', 105, 3, 106, 6], ['dais', 132, 5, 139, 6]],
   'Hay Maze': [
-    ['bales', 31, 20, 32, 22], ['bales', 45, 18, 57, 22], ['bales', 72, 21, 73, 22], ['bales', 94, 15, 95, 16],
+    ['bales', 31, 20, 32, 22], ['bales', 45, 18, 57, 22], ['bales', 72, 21, 73, 22], ['bales', 94, 16, 95, 16],
     ['bales', 19, 9, 20, 10],
   ],
   'Firebreak': [['shed', 67, 12, 75, 14]],
@@ -41,7 +41,7 @@ const PIECES = {
   'Clockwork Yard': [['housing', 76, 14, 78, 16], ['clockdais', 93, 8, 98, 10]],
   'Storm Mill': [['race', 80, 8, 83, 10], ['race', 87, 5, 105, 10]],
   'Moth Mill': [['pier', 84, 18, 85, 20]],
-  'Castle Stair': [['battlement', 24, 8, 27, 10], ['runner', 38, 11, 50, 11]],
+  'Castle Stair': [['battlement', 24, 9, 27, 10], ['runner', 38, 11, 50, 11]],
 };
 // open-cell backdrops behind a piece: [kind, x0, y0, x1, y1]
 const BACKS = {
