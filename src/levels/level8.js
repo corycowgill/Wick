@@ -5,7 +5,7 @@
 export default {
   name: "Moth Hollow",
   hint: "Follow the moths. Never meet them.",
-  par: {"time":55,"wax":49},
+  par: {"time":60,"wax":43},
   theme: "violet",
   ambient: 0.86,
   dark: [[51,80]],

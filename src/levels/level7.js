@@ -5,7 +5,7 @@
 export default {
   name: "Bell Tower",
   hint: "Drip your way up.",
-  par: {"time":50,"wax":47},
+  par: {"time":55,"wax":43},
   theme: "tower",
   ambient: 0.9,
   torchFloors: [70,55,70],

@@ -5,7 +5,7 @@
 export default {
   name: "Gale Locks",
   hint: "Wax holds fast. The wind carries.",
-  par: {"time":40,"wax":43},
+  par: {"time":45,"wax":42},
   theme: "wind",
   scene: "locks",
   ambient: 0.84,

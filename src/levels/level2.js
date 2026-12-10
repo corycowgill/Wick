@@ -5,7 +5,7 @@
 export default {
   name: "Lantern Canal",
   hint: "Soak your wax back.",
-  par: {"time":50,"wax":52},
+  par: {"time":55,"wax":48},
   theme: "canal",
   ambient: 0.86,
   torchFloors: [70,70],

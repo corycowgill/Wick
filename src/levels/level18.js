@@ -5,7 +5,7 @@
 export default {
   name: "Castle Stair",
   hint: "The great torch has waited all night.",
-  par: {"time":100,"wax":36},
+  par: {"time":110,"wax":36},
   theme: "castle",
   ambient: 0.9,
   dark: [[1,24,50,28]],

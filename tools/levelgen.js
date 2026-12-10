@@ -863,23 +863,23 @@ function write(n, meta, g) {
 // Respawn wax is what you had at the torch, never below that torch's floor: the least wax
 // the hazard bot needs to reach the next torch from it with every pumpkin already eaten (eaten
 // pumpkins stay eaten after a death), rounded up to 5; torches in row-major order.
-// Torches not listed use CFG.RESPAWN_MIN (40). Recompute after changing a level.
+// Torches not listed use CFG.RESPAWN_MIN (45). Recompute after changing a level.
 const TORCH_FLOORS = {
-  market: [55, 65, 55], canal: [70, 70], windy: [60, 70], lifts: [40, 70], rain: [55, 75],
+  market: [55, 65, 55], canal: [70, 70], windy: [60, 70], lifts: [45, 70], rain: [55, 75],
   works: [60, 70], tower: [70, 55, 70], moths: [65], hay: [65, 75], firebreak: [55],
-  fair: [55], ferries: [40, 70], clockwork: [65], stormmill: [70], galelocks: [45],
+  fair: [55], ferries: [45, 70], clockwork: [65], stormmill: [70], galelocks: [45],
   mothmill: [70], cold: [55, 50], castle: [70, 50, 60],
 };
-// Medal targets from the recorded hazard routes (tools/_routes): time ~1.35x the bot's,
-// rounded up to 5s; wax = the bot's finish minus 10 (at least 5). The finish is the route's
+// Medal targets from the recorded hazard routes (tools/_routes): time ~1.5x the bot's,
+// rounded up to 5s; wax = the bot's finish minus 15 (at least 5), and never stricter than before the build-32 easing. The finish is the route's
 // polished one (the bot tidies its final approach, see tests/bot.js), so it is what the level asks.
 const PAR = {
-  market: { time: 40, wax: 53 }, canal: { time: 50, wax: 52 }, windy: { time: 60, wax: 47 },
-  lifts: { time: 60, wax: 46 }, rain: { time: 55, wax: 45 }, works: { time: 40, wax: 49 },
-  tower: { time: 50, wax: 47 }, moths: { time: 55, wax: 49 }, hay: { time: 70, wax: 49 },
-  firebreak: { time: 45, wax: 43 }, fair: { time: 40, wax: 46 }, ferries: { time: 55, wax: 42 },
-  clockwork: { time: 50, wax: 43 }, stormmill: { time: 50, wax: 43 }, galelocks: { time: 40, wax: 43 },
-  mothmill: { time: 55, wax: 39 }, cold: { time: 75, wax: 40 }, castle: { time: 100, wax: 36 },
+  market: { time: 45, wax: 50 }, canal: { time: 55, wax: 48 }, windy: { time: 70, wax: 47 },
+  lifts: { time: 70, wax: 44 }, rain: { time: 55, wax: 45 }, works: { time: 50, wax: 48 },
+  tower: { time: 55, wax: 43 }, moths: { time: 60, wax: 43 }, hay: { time: 85, wax: 36 },
+  firebreak: { time: 50, wax: 43 }, fair: { time: 45, wax: 38 }, ferries: { time: 60, wax: 39 },
+  clockwork: { time: 55, wax: 43 }, stormmill: { time: 50, wax: 40 }, galelocks: { time: 45, wax: 42 },
+  mothmill: { time: 60, wax: 39 }, cold: { time: 90, wax: 33 }, castle: { time: 110, wax: 36 },
 };
 
 // ---------------------------------------------------------------- write, in play order

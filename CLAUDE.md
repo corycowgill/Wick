@@ -30,9 +30,10 @@ WICK is a candle-cat platformer in plain ES modules, using Canvas 2D and WebAudi
   - Each level must have exactly one keepsake, `K`; the generator throws otherwise.
   - The jump reference is in the file header.
 - **`PAR`** holds the medal targets, computed from the bot's route:
-  - time ≈ 1.35 × the bot's time, rounded up to 5 s;
-  - wax = the bot's true finish wax − 10, minimum 5.
-- **`TORCH_FLOORS`** holds the respawn wax for each torch. A respawn gives `max(wax at the torch, floor)`. Each floor is the least wax the hazard bot needs to reach the next torch, plus 5.
+  - time ≈ 1.5 × the bot's time, rounded up to 5 s;
+  - wax = the bot's true finish wax − 15, minimum 5.
+  - Build 32 eased these from 1.35 × and − 10, and kept any older target that was already more lenient.
+- **`TORCH_FLOORS`** holds the respawn wax for each torch. A respawn gives `max(wax at the torch, floor)`. Each floor is the least wax the hazard bot needs to reach the next torch, plus 5. The floors were derived before build 32 slowed the wax drain, so they now carry extra slack on purpose; unlisted torches use `CFG.RESPAWN_MIN` (45).
   - Keep floors ≤ 70, so that dying doesn't act as a refill.
   - A floor must hold with every pumpkin and lantern already eaten, because pickups stay gone after a death. The playtest's torch-to-torch check enforces this. Rain Alley and Hay Maze keep a 75 on their first torch.
 - **The design intent** for each level is in its `define(...)` block comments. The difficulty curve ramps from level 1 (the tutorial) to level 18 (Castle Stair, the finale).

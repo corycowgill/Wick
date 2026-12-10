@@ -5,7 +5,7 @@
 export default {
   name: "Clockwork Yard",
   hint: "Every gear keeps its own time.",
-  par: {"time":50,"wax":43},
+  par: {"time":55,"wax":43},
   theme: "tower",
   scene: "gears",
   ambient: 0.9,

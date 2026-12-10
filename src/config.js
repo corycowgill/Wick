@@ -11,14 +11,14 @@ export const CFG = {
 
   // wax
   WAX_MAX: 100,
-  DRAIN_IDLE: 0.8,        // per second, always burning
-  DRAIN_MOVE: 1.6,        // per second while moving horizontally
+  DRAIN_IDLE: 0.7,        // per second, always burning
+  DRAIN_MOVE: 1.4,        // per second while moving horizontally
   JUMP_COST: 2,
   DRIP_COST: 8,
   DRIP_MIN_LEFT: 5,       // cannot drip if wax would fall below this
   TORCH_REFILL: 40,
   PUMPKIN_REFILL: 15,
-  RESPAWN_MIN: 40,        // respawn wax = max(wax you had at the checkpoint, floor): dying is not a refill.
+  RESPAWN_MIN: 45,        // respawn wax = max(wax you had at the checkpoint, floor): dying is not a refill.
                           // floor = level.torchFloors[torch] ?? this: torches whose way on needs more set
                           // their own (the bot checks every torch -> next torch at its floor, hazards on)
 
@@ -38,8 +38,8 @@ export const CFG = {
   JUMP_APEX_MIN: 0.9,     // tiles at zero wax
   JUMP_APEX_RANGE: 2.3,   // extra tiles at full wax
   JUMP_CUT: 0.45,         // vy multiplier when jump released early
-  COYOTE: 0.1,
-  JUMP_BUFFER: 0.12,
+  COYOTE: 0.13,
+  JUMP_BUFFER: 0.15,
   // feel
   FALL_GRAVITY_MULT: 1.15,  // a bit heavier on the way down: snappier jumps
   APEX_HANG_VEL: 104,       // near the top of a held jump...
@@ -64,10 +64,10 @@ export const CFG = {
   WIND_WARN: 1.0,         // seconds of leaf swirl before a gust
   WIND_FLICKER: 0.15,
   WIND_DRAIN: 1.0,        // extra wax per second while a gust fans the flame
-  WATER_KILL_TIME: 0.6,   // seconds exposed to a drip column
+  WATER_KILL_TIME: 0.75,  // seconds exposed to a drip column
   DRIP_ON: 1.7,           // emitter cycle (seconds raining)
   DRIP_OFF: 1.5,          // emitter cycle (seconds dry)
-  MOTH_STEAL: 12,         // wax a moth takes when it brushes Wick
+  MOTH_STEAL: 9,          // wax a moth takes when it brushes Wick
   MOTH_INVULN: 1.0,       // seconds before another moth can hit
 
   // wax blobs

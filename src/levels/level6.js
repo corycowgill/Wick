@@ -5,7 +5,7 @@
 export default {
   name: "Candle Works",
   hint: "Hold the plates down.",
-  par: {"time":40,"wax":49},
+  par: {"time":50,"wax":48},
   theme: "works",
   ambient: 0.86,
   torchFloors: [60,70],

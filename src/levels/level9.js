@@ -5,7 +5,7 @@
 export default {
   name: "Hay Maze",
   hint: "Burn a path open.",
-  par: {"time":70,"wax":49},
+  par: {"time":85,"wax":36},
   theme: "barn",
   ambient: 0.88,
   torchFloors: [65,75],

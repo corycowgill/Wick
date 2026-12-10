@@ -5,7 +5,7 @@
 export default {
   name: "Ember Fair",
   hint: "Let the fire do the work.",
-  par: {"time":40,"wax":46},
+  par: {"time":45,"wax":38},
   theme: "fair",
   ambient: 0.86,
   torchFloors: [55],

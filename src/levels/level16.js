@@ -5,7 +5,7 @@
 export default {
   name: "Moth Mill",
   hint: "The moths work the night shift.",
-  par: {"time":55,"wax":39},
+  par: {"time":60,"wax":39},
   theme: "violet",
   scene: "mothmoon",
   ambient: 0.88,

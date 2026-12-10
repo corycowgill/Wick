@@ -5,7 +5,7 @@
 export default {
   name: "Cold Quarter",
   hint: "The cold takes its share of you.",
-  par: {"time":75,"wax":40},
+  par: {"time":90,"wax":33},
   theme: "cold",
   ambient: 0.93,
   dark: [[51,76]],

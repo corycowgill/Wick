@@ -5,7 +5,7 @@
 export default {
   name: "The Windy Bridge",
   hint: "Ride the tailwinds.",
-  par: {"time":60,"wax":47},
+  par: {"time":70,"wax":47},
   theme: "wind",
   ambient: 0.82,
   wind: {"dir":-1,"gust":1.5,"calm":3},

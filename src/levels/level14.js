@@ -5,7 +5,7 @@
 export default {
   name: "Storm Mill",
   hint: "The mill never stops turning.",
-  par: {"time":50,"wax":43},
+  par: {"time":50,"wax":40},
   theme: "rain",
   scene: "waterwheel",
   ambient: 0.9,
