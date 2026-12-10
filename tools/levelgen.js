@@ -165,7 +165,8 @@ function write(n, meta, g) {
   g.sign(49, 15, 'Follow behind it.');
   g.ground(63, 74, 13).plat(68, 72, 10);
   g.rect(69, 6, 71, 6).put(70, 5, 'K');                    // keepsake: above the perch, inside the moth's loop
-  g.plat(73, 74, 8);                                       // a rung just outside the loop: perch, rung, ledge. The price is timing the moth, not three blobs of wax
+  g.plat(73, 74, 9);                                       // a low rung just outside the loop: cross the perch between the moth's passes, hop out, then one
+                                                           // blob lifts you to the ledge. A moderate price (one blob and a timed crossing), not three blobs
   g.entities.push({ type: 'moth', x: 70, y: 8, r: 1.6, period: 3.5, phase: 0 });
   // a 6-wide gap to bridge while a moth drops in
   g.ground(75, 75, 15).ground(76, 76, 17).ground(77, 80, 18);
@@ -297,7 +298,7 @@ function write(n, meta, g) {
   g.rect(20, 7, 25, 7, '~').plat(22, 23, 13);                    // awning shelter
   g.sign(18, 15, 'Wait under the awning for the rain to pause.');
   g.put(31, 15, 'T').put(28, 15, 'b');
-  g.rect(38, 7, 39, 7, '~');                                     // a narrow curtain: wait dry at its edge, one step from the wall
+  g.rect(38, 7, 39, 7, '~').put(37, 15, 'l');                    // a narrow curtain: wait dry at its edge, one step from the wall (a lamp marks the spot and lights the bunker)
   g.rect(40, 12, 41, 15);                                        // a coal bunker right under the rain: climb it in a dry spell.
                                                                  // Still four high (it asks for wax), but the dry spell is spent climbing, not running in
   g.sign(34, 15, 'Count the dry spell, then climb fast.');
@@ -307,6 +308,9 @@ function write(n, meta, g) {
   g.rect(66, 7, 70, 7, '~').plat(67, 69, 12);
   g.rect(78, 7, 81, 7, '~').clear(76, 16, 81, 17);             // a dip under the rain: bridge it with wax, or dash through in a dry spell
   g.ground(84, 90, 13).put(88, 12, 'T');
+  // one-high steps the whole way to the torch: out of the dip's far end, up a coal step and a notch cut in the
+  // ledge. A low candle reaches its checkpoint without a build (a full one never needed one, so the finish is the same)
+  g.put(81, 17, '#').put(83, 15, '#').clear(84, 13, 84, 13);
   g.rect(85, 7, 86, 7, '~');
   g.rect(93, 7, 96, 7, '~').rect(94, 11, 95, 11).put(94, 10, 'K');   // keepsake: a high ledge right under the rain
   g.ground(100, 104, 14).ground(105, 109, 12);
@@ -352,7 +356,9 @@ function write(n, meta, g) {
   g.rect(104, 20, 104, 22, 'w');
   // shaft up to floor B at the east wall
   // a zigzag of one-high plank steps: any flame can climb it (two-high rungs here turned into builds for a low candle)
-  g.plat(113, 114, 22).plat(115, 116, 21).plat(117, 118, 20).plat(115, 116, 19).plat(113, 114, 18).plat(112, 118, 17);
+  // (it stands five tiles in from the east wall, so on a phone it is clear of the DRIP and JUMP buttons)
+  g.plat(108, 109, 22).plat(110, 111, 21).plat(112, 113, 20).plat(110, 111, 19).plat(108, 109, 18);
+  g.clear(107, 17, 111, 17).plat(107, 113, 17).rect(114, 12, 118, 22);
   // floor B east section, walked westward
   g.rect(94, 16, 95, 16);                               // no torch up here; one bale to step over before the hole (a taller one became a build for a low candle)
   g.clear(88, 17, 91, 17);                              // rotten boards: bridge the hole, or drop back down to the barn floor
@@ -449,8 +455,10 @@ function write(n, meta, g) {
   const westStair = (slab) => { g.rect(9, slab, 50, slab).plat(1, 2, slab + 5).plat(3, 4, slab + 4).plat(5, 6, slab + 3).plat(7, 7, slab + 2).plat(8, 8, slab + 1); };
   eastStair(41); westStair(35); eastStair(29); westStair(23); eastStair(17);
   // the last ascent is a lift, not a stair: it carries you up out of the keep onto the battlement
-  g.rect(9, 11, 50, 11);
-  g.entities.push({ type: 'mover', x: 6, y: 17, w: 3, to: [6, 11], period: 5, phase: 0 });
+  // (it stands mid-tier, just past the last curtain: the empty walk to the west wall and back is gone, which is
+  // what gives a respawn at the last torch its margin)
+  g.rect(1, 11, 13, 11).rect(17, 11, 50, 11).rect(1, 12, 13, 16);
+  g.entities.push({ type: 'mover', x: 14, y: 17, w: 3, to: [14, 11], period: 5, phase: 0 });
   // tier 0 (row 47, walk east): fire opens the castle. The web lights a fuse that runs ahead along the
   // ceiling and burns the gate at the foot of the stair as you reach it
   g.rect(20, 42, 21, 46, 'w').put(12, 46, 'h');
@@ -477,13 +485,13 @@ function write(n, meta, g) {
   // tier 5 (row 17, walk west): rain, and no torch or pumpkin: the last three tiers run on one candle.
   // The door's plate sits at the edge of the first curtain: leave wax on it from the dry side (the wax
   // costs what the lift saves in stairs)
-  g.put(38, 16, 'l').put(11, 16, 'l');
+  g.put(38, 16, 'l').put(17, 16, 'l');
   g.rect(30, 11, 33, 11, '~').rect(18, 11, 20, 11, '~').plat(19, 20, 15);
   g.put(33, 16, 'o').rect(26, 12, 26, 13).rect(26, 14, 26, 16, 'd');
   // tier 6 (row 11): the battlement, open sky, the great torch
   g.rect(39, 7, 41, 7).put(40, 6, 'K');                    // keepsake: build up over the battlement
-  g.rect(24, 9, 27, 10).rect(23, 10, 23, 10).put(46, 10, 'G').put(16, 10, 'n').put(36, 10, 'n');   // the merlon, two high with a fallen stone to step up on: a last hop, not a last build
-  g.entities.push({ type: 'moth', x: 42, y: 8, r: 1.6, period: 3.5, phase: 1.7 });   // the last moth guards the great torch
+  g.rect(24, 9, 27, 10).rect(23, 10, 23, 10).put(46, 10, 'G').put(19, 10, 'n').put(36, 10, 'n');   // the merlon, two high with a fallen stone to step up on: a last hop, not a last build
+  g.entities.push({ type: 'moth', x: 43, y: 7, r: 1.6, period: 3.5, phase: 1.7 });   // the last moth circles at jump height before the great torch: walk in under it, do not leap
   g.entities.push({ type: 'moth', x: 40, y: 3, r: 1.5, period: 4, phase: 0 });       // and one over the keepsake
   g.entities.push({ type: 'wind', dir: 1, phase: 0 }, { type: 'wind', dir: -1, phase: 1.2 });
   define('castle', {
@@ -897,7 +905,7 @@ function write(n, meta, g) {
 // pumpkins stay eaten after a death), rounded up to 5; torches in row-major order.
 // Torches not listed use CFG.RESPAWN_MIN (45). Recompute after changing a level.
 const TORCH_FLOORS = {
-  market: [55, 65, 55], canal: [70, 70], windy: [60, 70], lifts: [45, 70], rain: [55, 75],
+  market: [55, 65, 55], canal: [70, 70], windy: [60, 70], lifts: [45, 70], rain: [55, 65],
   works: [60, 70], tower: [70, 55, 70], moths: [65, 60], hay: [60, 65], firebreak: [55],
   fair: [55], ferries: [45, 70], clockwork: [65], stormmill: [70], galelocks: [45],
   mothmill: [70], cold: [55, 50], castle: [70, 50, 60],
@@ -910,9 +918,10 @@ const TORCH_FLOORS = {
 // Build 34 (Rain Alley, Moth Hollow, Hay Maze, Moth Mill, Castle Stair): same rule. Hay Maze's time is set by hand:
 // the bot idles about 5 s beside the first torch (waiting is free when the refill would be capped at 100), so
 // 1.5x its 58.8 s gives 90; 85 is no stricter than the target before build 33.
+// Build 35 (Rain Alley, Moth Hollow, Hay Maze, Castle Stair tidied): same rule; Hay Maze stays at 85 by hand (route 57.8 s).
 const PAR = {
   market: { time: 45, wax: 50 }, canal: { time: 55, wax: 48 }, windy: { time: 70, wax: 47 },
-  lifts: { time: 70, wax: 44 }, rain: { time: 60, wax: 45 }, works: { time: 50, wax: 48 },
+  lifts: { time: 70, wax: 44 }, rain: { time: 65, wax: 45 }, works: { time: 50, wax: 48 },
   tower: { time: 55, wax: 43 }, moths: { time: 60, wax: 43 }, hay: { time: 85, wax: 36 },
   firebreak: { time: 50, wax: 43 }, fair: { time: 45, wax: 38 }, ferries: { time: 60, wax: 39 },
   clockwork: { time: 55, wax: 43 }, stormmill: { time: 50, wax: 40 }, galelocks: { time: 45, wax: 42 },

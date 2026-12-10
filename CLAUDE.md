@@ -35,7 +35,7 @@ WICK is a candle-cat platformer in plain ES modules, using Canvas 2D and WebAudi
   - Build 32 eased these from 1.35 × and − 10, and kept any older target that was already more lenient.
 - **`TORCH_FLOORS`** holds the respawn wax for each torch. A respawn gives `max(wax at the torch, floor)`. Each floor is the least wax the hazard bot needs to reach the next torch, plus 5. The floors were derived before build 32 slowed the wax drain, so they now carry extra slack on purpose; unlisted torches use `CFG.RESPAWN_MIN` (45).
   - Keep floors ≤ 70, so that dying doesn't act as a refill.
-  - A floor must hold with every pumpkin and lantern already eaten, because pickups stay gone after a death. The playtest's torch-to-torch check enforces this. Rain Alley keeps a 75 on its first torch; every other floor is ≤ 70.
+  - A floor must hold with every pumpkin and lantern already eaten, because pickups stay gone after a death. The playtest's torch-to-torch check enforces this. Since build 35 every floor is ≤ 70 (Rain Alley's first torch was the last 75).
 - **The design intent** for each level is in its `define(...)` block comments. The difficulty curve ramps from level 1 (the tutorial) to level 18 (Castle Stair, the finale).
 
 ## Testing
@@ -104,5 +104,5 @@ PLAYWRIGHT=file:///<path>/node_modules/playwright-core/index.mjs SHOTS_DIR=<tmp 
 - **A signature wax move,** for example a flare dash that burns wax to burst forward and light the area. Levels would be designed around it, and the bot would learn it.
 - **B-side remix levels,** unlocked by keepsakes.
 - **Braid-style story fragments** in the world.
-- **Known small issues:** sign speech bubbles can overlap each other (`drawSignText` in `draw-world.js`, seen on Windy Bridge). (The old phone issue, Wick starting under the touch pad, was checked on all 18 levels at 844×390 in build 34 and no longer happens: keep spawns at x ≥ 6, or up on a ledge.) Pickups drawn in mid-air look wrong: `L` draws as a pumpkin, so keep `P` and `L` on a surface.
+- **Known small issues:** sign speech bubbles can overlap each other (`drawSignText` in `draw-world.js`, seen on Windy Bridge). (The old phone issue, Wick starting under the touch pad, was checked on all 18 levels at 844×390 in build 34 and no longer happens: keep spawns at x ≥ 6, or up on a ledge.) Pickups drawn in mid-air look wrong: `L` draws as a pumpkin, so keep `P` and `L` on a surface. On a phone the DRIP and JUMP buttons cover roughly the last six tiles of a level's lower right when the camera is clamped at the east wall, so keep things the player must read (stairs, plates) five or more tiles in from it.
 - **Not yet verified by a human:** the volume of the new synthesized sounds, and the new UI on a real iPhone.
